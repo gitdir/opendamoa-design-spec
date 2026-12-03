@@ -9,8 +9,39 @@
 .shell{max-width:1350px;margin:auto;padding:28px 24px 70px}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;flex-wrap:wrap;margin-bottom:23px}.intro h1{margin:0 0 8px;font-size:24px;letter-spacing:-.035em}.intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}.downloads{display:flex;gap:9px;flex-wrap:wrap}.link{padding:10px 16px;border-radius:10px;border:1px solid #cfd9e9;background:white;font-size:13px;font-weight:700}.link.primary{background:var(--red);border-color:var(--red);color:white}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}.side,.main{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.side{padding:18px;height:fit-content;position:sticky;top:16px}.side h2{margin:0 0 12px;font-size:14px}.chapter{display:block;width:100%;padding:12px 11px;border:0;border-bottom:1px solid #eff2f7;background:white;text-align:left;font-size:13px;color:#32415d}.chapter b{font-size:10px;color:var(--red);display:block;margin-bottom:4px}.chapter:hover,.chapter.on{background:#f4f7fc}.viewer-head{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.viewer-head strong{font-size:14px}.viewer-head small{color:var(--muted)}.pdf{width:100%;height:min(78vw,770px);min-height:470px;border:0;background:#edf0f5}.previews{margin-top:21px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.thumb{display:block;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.thumb img{width:100%;display:block}.thumb span{display:block;padding:8px 12px;font-size:12px;font-weight:700;color:#52627b}.foot{color:#77859b;margin-top:25px;font-size:12px;line-height:1.8}
 @media(max-width:950px){.layout{grid-template-columns:1fr}.side{position:static}.side>div{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.chapter{border-bottom:0;border-radius:8px}.pdf{height:72vh}.previews{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){header{padding:24px 18px}.shell{padding:20px 12px}.brand{font-size:24px}.previews{gap:9px}.pdf{min-height:390px}.side>div{grid-template-columns:1fr}.viewer-head{padding:13px}}
+
+/* 브라우저 PDF iframe 대신 각 페이지 이미지를 교체하여 목차 이동을 안정적으로 구현 */
+html{scroll-behavior:smooth}
+.chapter{cursor:pointer;transition:background .12s,border-color .12s;padding:13px 11px;border-left:3px solid transparent}
+.chapter.on{background:#fff0f3;color:#162944;border-left-color:var(--red);font-weight:800}
+.chapter:focus-visible,.nav-btn:focus-visible,.viewer-tools a:focus-visible,.viewer-tools button:focus-visible{outline:3px solid #468cff;outline-offset:2px}
+.viewer-head{background:#fff;padding:17px 21px}
+.viewer-heading{display:flex;flex-direction:column;gap:5px;min-width:0}
+.viewer-heading strong{font-size:15px;line-height:1.45}
+.viewer-heading small{font-size:11px;color:#8592a6}
+.viewer-tools{display:flex;gap:7px;flex-wrap:wrap}
+.viewer-tools a{font-size:12px;font-weight:800;padding:8px 11px;background:#f4f6fa;color:#435576;border:1px solid #e3e9f3;border-radius:8px}
+.viewer-tools a:hover{background:#e7eef9}
+.slide-panel{background:#eaf0f7;padding:18px 18px 10px}
+.slide-stage{aspect-ratio:16/9;width:100%;overflow:hidden;background:#fff;border-radius:9px;box-shadow:0 10px 32px rgba(20,36,67,.12);border:1px solid #e0e7f2}
+.slide-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.viewer-nav{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 20px 12px;background:#fff;flex-wrap:wrap}
+.nav-btn{appearance:none;background:#fff;border:1px solid #cbd6e5;border-radius:9px;padding:9px 13px;min-width:85px;color:#223655;font-weight:800;font-size:12px;cursor:pointer}
+.nav-btn:hover:not(:disabled){border-color:#e72b4d;background:#fff4f6}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.page-control{display:flex;align-items:center;justify-content:center;gap:7px;color:#78869b;font-size:13px;flex-wrap:wrap}
+.page-control input{width:52px;text-align:center;border:1px solid #d2dbe7;border-radius:7px;padding:6px;color:#152743;font-weight:800;font:inherit}
+.page-control input::-webkit-outer-spin-button,.page-control input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#currentChapter{color:#334c76;font-weight:800;margin-left:7px;font-size:12px}
+.viewer-progress{height:4px;background:#e9eef6}
+.viewer-progress div{height:100%;width:2.0833%;background:var(--red);transition:width .18s ease}
+.viewer-shortcuts{padding:9px 18px 14px;background:#fff;font-size:11px;text-align:center;color:#8896a8}
+.viewer-link-feedback{color:#73849a;font-size:11px;margin:8px 0 0}
+@media(max-width:950px){.side{position:static}.slide-panel{padding:12px}.viewer-nav{padding:11px}}
+@media(max-width:520px){.viewer-head{padding:13px}.viewer-tools{width:100%}.viewer-tools a{flex:1;text-align:center}.nav-btn{padding:8px;min-width:73px}.page-control{flex:1}.page-control input{width:42px}.viewer-shortcuts{display:none}.slide-panel{padding:6px}}
+
 </style></head><body><div class="top"></div><header><div><div class="kicker">OPEN DAMOA · SCREEN SPECIFICATION</div><div class="brand">오픈다모아 통합 서비스 화면설계서</div><div class="sub">정보구조 · PC/모바일 와이어프레임 · 화면별 기능 정의 · QA 기준</div></div><div class="headmeta"><div class="pill">DOC OD-UX-001</div><div class="pill">VERSION 1.1</div><div class="pill">STATUS REVIEW</div></div></header>
-<main class="shell"><div class="intro"><div><h1>서비스 화면설계 및 인터랙션 정의</h1><p>공개 홈페이지부터 파트너·관리자 운영 영역까지 총 48페이지로 정리한 서비스 설계 문서입니다.<br>각 메뉴를 선택하면 PDF의 해당 장부터 열람할 수 있습니다.</p></div><div class="downloads"><a class="link primary" href="OD-UX-001-v1.1.pdf" target="_blank">PDF 원본 열기</a><a class="link" href="OD-UX-001-v1.1.pptx" download>PPTX 다운로드</a></div></div>
+<main class="shell"><div class="intro"><div><h1>서비스 화면설계 및 인터랙션 정의</h1><p>공개 홈페이지부터 파트너·관리자 운영 영역까지 총 48페이지로 정리한 서비스 설계 문서입니다.<br>목차를 선택하면 화면 오른쪽의 해당 슬라이드로 즉시 이동합니다. PDF·PPTX 원본은 버튼으로 열람하거나 내려받을 수 있습니다.</p></div><div class="downloads"><a class="link primary" href="OD-UX-001-v1.1.pdf" target="_blank">PDF 원본 열기</a><a class="link" href="OD-UX-001-v1.1.pptx" download>PPTX 다운로드</a></div></div>
 <div class="layout"><nav class="side" aria-label="문서 목차"><h2>목차 / CHAPTERS</h2><div>
 <button class="chapter on" data-p="1"><b>01 / DOCUMENT</b>표지 및 작성 범위</button>
 <button class="chapter" data-p="3"><b>02 / INFORMATION ARCHITECTURE</b>화면 목록 및 서비스 구조</button>
@@ -21,7 +52,19 @@
 <button class="chapter" data-p="30"><b>07 / CONVERSION</b>POS 상담·OURPLACE</button>
 <button class="chapter" data-p="33"><b>08 / ACCOUNT & OPERATION</b>회원·파트너·관리자</button>
 <button class="chapter" data-p="38"><b>09 / UX & QUALITY</b>반응형·예외 처리·SEO·QA</button>
-</div></nav><section class="main"><div class="viewer-head"><strong id="status">전체 문서 · 표지</strong><small>48 PAGES / 16:9</small></div><iframe id="pdf" class="pdf" title="오픈다모아 화면설계서" src="OD-UX-001-v1.1.pdf#page=1&view=FitH"></iframe><noscript><a href="OD-UX-001-v1.1.pdf">PDF 열기</a></noscript></section></div>
+</div></nav><section class="main" id="document-viewer" aria-label="화면설계서 슬라이드 뷰어">
+<div class="viewer-head">
+  <div class="viewer-heading"><strong id="status" aria-live="polite">01 / 48 · 오픈다모아 서비스 화면설계서</strong><small>SCREEN SPECIFICATION · OD-UX-001 / V1.1</small></div>
+  <div class="viewer-tools"><a id="pdf-page-link" href="OD-UX-001-v1.1.pdf#page=1" target="_blank" rel="noopener">PDF 파일 열기 ↗</a><a id="image-link" href="slides/page-001.webp" target="_blank" rel="noopener">이미지 확대 ↗</a></div>
+</div>
+<div class="slide-panel"><div class="slide-stage"><img id="slide-image" src="slides/page-001.webp" alt="화면설계서 1페이지" width="1440" height="810" decoding="async" fetchpriority="high" /></div></div>
+<div class="viewer-nav"><button id="prev-page" class="nav-btn" type="button" disabled>← 이전</button>
+  <div class="page-control"><label for="page-number">페이지</label><input id="page-number" type="number" min="1" max="48" value="1" aria-label="이동할 페이지 번호" /><span>/ 48</span><span id="currentChapter">DOCUMENT</span></div>
+  <button id="next-page" class="nav-btn" type="button">다음 →</button></div>
+<div class="viewer-progress" role="progressbar" aria-label="문서 열람 진행도" aria-valuemin="1" aria-valuemax="48" aria-valuenow="1" id="viewer-progress"><div id="progress-fill"></div></div>
+<div class="viewer-shortcuts">목차를 선택하거나 이전·다음 버튼으로 이동하세요. 키보드 ← / → 도 지원합니다.</div>
+<noscript><div style="padding:15px"><a href="OD-UX-001-v1.1.pdf">PDF 전체 문서 열기</a></div></noscript>
+</section></div>
 <div class="previews">
 <a class="thumb" href="OD-UX-001-v1.1.pdf#page=1" target="_blank"><img src="p01.png" alt="화면설계서 표지"><span>01 · 문서 표지</span></a>
 <a class="thumb" href="OD-UX-001-v1.1.pdf#page=3" target="_blank"><img src="p03.png" alt="정보구조 목차"><span>03 · 문서 구성</span></a>
@@ -30,4 +73,66 @@
 <a class="thumb" href="OD-UX-001-v1.1.pdf#page=33" target="_blank"><img src="p33.png" alt="회원가입 화면설계"><span>33 · 계정 설계</span></a>
 <a class="thumb" href="OD-UX-001-v1.1.pdf#page=45" target="_blank"><img src="p45.png" alt="QA 수용기준"><span>45 · QA 기준</span></a>
 </div><p class="foot">본 문서는 설계·검토 문서이며 실제 기능 구현 또는 출시 완료 여부를 의미하지 않습니다. 일부 후속 기능은 단계별 검토 대상입니다. 공개 자료의 이용 및 재배포는 저작권자의 허가를 받아야 합니다.</p></main>
-<script>const frame=document.getElementById('pdf');const status=document.getElementById('status');document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chapter').forEach(v=>v.classList.toggle('on',v===b));const p=b.dataset.p;frame.src=`OD-UX-001-v1.1.pdf#page=${p}&view=FitH`;status.textContent=b.textContent.trim().replace(/\s+/g,' ')+` / ${p}p`;}));</script></body></html>
+<script>
+(() => {
+  'use strict';
+  const titles = ["오픈다모아 서비스 화면설계서", "홈페이지가 수행해야 할 세 가지 역할", "전체 화면설계서 목차", "서비스 정보구조(IA)", "방문자 행동과 전환 여정", "PC 메인 전체 구조", "PC 메인 · 탐색 진입과 정보 구조", "업체 카드와 프랜차이즈 탐색", "POS 제휴와 매장 홈페이지 전환", "모바일 메인 · 세로형 정보 구조", "모바일 상단 · 검색과 빠른 진입", "모바일 본문 · 카드와 전환 영역", "핵심 사용자 시나리오 · 화면 이동", "화면 기능 정의 · 개발 전달용", "반응형· 빈 상태· 측정 설계", "상단 메뉴· 공통 내비게이션", "메인 히어로· 검색 진입", "핵심 서비스 바로가기", "메인 추천 업체 영역", "업체 목록 화면", "업체 검색 필터 인터랙션", "업체 상세페이지", "시공사례· 포트폴리오", "업체 미니홈페이지", "프랜차이즈 브랜드 목록", "브랜드 상세 창업정보", "카페 창업비용 비교", "치킨 창업비용 비교", "1 억 원 이하 창업 브랜드", "토스 POS 특별 혜택 랜딩", "POS 상담 신청 입력폼", "매장 홈페이지 무료제작 안내", "일반· 사업자 회원가입 분기", "로그인· 인증 예외 흐름", "업체 파트너 대시보드", "포트폴리오 관리 화면", "사업자 심사· 업체 연결", "빈 결과· 오류· 권한 거부", "모바일 내비게이션 상태", "반응형 카드· 테이블 전환", "공개 데이터와 비공개 데이터 분리", "회원· 업체별 권한 매트릭스", "검색엔진용 메타· 색인 정책", "전환 퍼널· 이벤트 추적 정의", "QA 수용 기준과 테스트 케이스", "개발 우선순위· 단계별 확대", "화면 ID· 기능· 데이터 연결표", "검토 및 인계 사항"];
+  const starts = [...document.querySelectorAll('.chapter')].map(btn => ({button:btn, page:Number(btn.dataset.p), name:btn.querySelector('b').textContent.split('/').slice(1).join('/').trim()}));
+  const image = document.getElementById('slide-image');
+  const status = document.getElementById('status');
+  const pageNumber = document.getElementById('page-number');
+  const chapterName = document.getElementById('currentChapter');
+  const prev = document.getElementById('prev-page');
+  const next = document.getElementById('next-page');
+  const pdfLink = document.getElementById('pdf-page-link');
+  const imageLink = document.getElementById('image-link');
+  const fill = document.getElementById('progress-fill');
+  const progress = document.getElementById('viewer-progress');
+  const viewer = document.getElementById('document-viewer');
+  let currentPage = 1;
+  const urlFor = page => `slides/page-${String(page).padStart(3, '0')}.webp`;
+  const pageFromHash = () => {
+    const match = /^#page=(\d+)$/.exec(location.hash);
+    return match ? Number(match[1]) : 1;
+  };
+  function showPage(number, scrollOnMobile=false) {
+    if (!Number.isFinite(number)) return;
+    const page = Math.max(1, Math.min(48, Math.floor(number)));
+    currentPage = page;
+    const chapter = [...starts].reverse().find(x => page >= x.page) || starts[0];
+    const imgSrc = urlFor(page);
+    image.src = imgSrc;
+    image.alt = `${page}페이지: ${titles[page-1]}`;
+    imageLink.href = imgSrc;
+    pdfLink.href = `OD-UX-001-v1.1.pdf#page=${page}`;
+    status.textContent = `${String(page).padStart(2,'0')} / 48 · ${titles[page-1]}`;
+    chapterName.textContent = chapter.name;
+    pageNumber.value = page;
+    prev.disabled = page === 1;
+    next.disabled = page === 48;
+    fill.style.width = `${page/48*100}%`;
+    progress.setAttribute('aria-valuenow', String(page));
+    starts.forEach(({button}) => {
+      const active = button === chapter.button;
+      button.classList.toggle('on', active);
+      if (active) button.setAttribute('aria-current','true');
+      else button.removeAttribute('aria-current');
+    });
+    if (location.hash !== `#page=${page}`) history.replaceState(null, '', `#page=${page}`);
+    if (scrollOnMobile && matchMedia('(max-width: 950px)').matches) viewer.scrollIntoView({behavior:'smooth', block:'start'});
+    if (page < 48) { const preload = new Image(); preload.src = urlFor(page+1); }
+  }
+  starts.forEach(({button,page}) => button.addEventListener('click', () => showPage(page,true)));
+  prev.addEventListener('click', () => showPage(currentPage-1));
+  next.addEventListener('click', () => showPage(currentPage+1));
+  pageNumber.addEventListener('change', () => showPage(Number(pageNumber.value)));
+  pageNumber.addEventListener('keydown', ev => { if (ev.key === 'Enter') {pageNumber.blur(); showPage(Number(pageNumber.value));} });
+  document.addEventListener('keydown', ev => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.key === 'ArrowRight') {ev.preventDefault(); showPage(currentPage+1);}
+    if (ev.key === 'ArrowLeft') {ev.preventDefault(); showPage(currentPage-1);}
+  });
+  window.addEventListener('hashchange', () => showPage(pageFromHash()));
+  showPage(pageFromHash());
+})();
+</script></body></html>

@@ -1,24 +1,17 @@
-# 오픈다모아 통합 서비스 화면설계서
+# 오픈다모아 통합 서비스 화면설계서 OD-UX-001 / v1.1
 
-문서 ID: OD-UX-001 / Version 1.1 / 공개 열람용 정적 페이지
+## GitHub Pages 공개 배포 안내
 
-이 저장소는 화면설계서를 외부에서 열람하기 위한 GitHub Pages 배포 파일입니다.
+이 패키지에는 `index.html`, 문서 원본(PDF, PPTX), 미리보기 이미지와 `slides/` 폴더(1~48페이지 이미지)가 들어 있습니다.
 
-## GitHub Pages 공개 절차 (웹 브라우저)
-1. GitHub에서 New repository → 이름 `opendamoa-design-spec` → Public → Create repository.
-2. ZIP을 **압축 해제**하고, 이 폴더의 파일 전체를 선택해 저장소 최상위에 업로드. `index.html`이 최상위에 있어야 합니다.
-3. `Add file` → `Upload files` → 파일 추가 → `Commit changes`.
-4. 저장소의 `Settings` → `Pages` → `Build and deployment`에서 Source: `Deploy from a branch`, Branch: `main`, Folder: `/(root)` → `Save`.
-5. Pages 화면의 `Visit site`로 접속합니다. 예: `https://USERNAME.github.io/opendamoa-design-spec/`.
+### 업데이트 방법
 
-## 포함 파일
-- `index.html`: 문서 포털 첫 화면
-- `OD-UX-001-v1.1.pdf`: 48페이지 화면설계서
-- `OD-UX-001-v1.1.pptx`: 수정 가능한 원본
-- `p*.png` 및 `목차_미리보기.jpg`: 대표 페이지 미리보기
-- `.nojekyll`: GitHub Pages 정적 파일 직접 게시용
+1. GitHub 저장소 `gitdir/opendamoa-design-spec`에서 Code → Add file → Upload files로 이동합니다.
+2. 이 ZIP을 **압축 해제**한 후 안에 있는 모든 파일과 `slides` 폴더를 저장소 최상위에 업로드합니다.
+3. `index.html` 파일이 최상위에 있고 `slides/page-001.webp`부터 `slides/page-048.webp`까지 있는지 확인한 뒤 Commit changes 합니다.
+4. 기존처럼 Settings → Pages → `main` / `/(root)`를 유지합니다.
+5. 공개 주소 `https://gitdir.github.io/opendamoa-design-spec/`에서 목차의 '프랜차이즈'를 클릭하고 25페이지로 이동하는지 확인합니다.
 
-## 공개 전 확인
-- **저장소 전체 파일은 외부 공개됩니다.** PDF·PPTX 안에 영업비밀, 연락처, 고객정보, 실제 관리자 인증·서버 설정 등이 없는지 확인하십시오.
-- 공개 웹페이지에서 PDF 및 PPTX 원본 다운로드가 가능합니다. PPTX 배포가 불필요하면 ZIP 안의 해당 파일과 HTML 다운로드 링크를 함께 삭제하십시오.
-- 외부 열람용 설계자료이며, 실제 개발·출시를 모두 완료했다는 의미가 아닙니다.
+기존 PDF·PPTX 파일 내용은 수정하지 않았습니다. 목차 클릭은 웹페이지 안의 이미지를 교체하는 방식으로 구현되어 브라우저 내장 PDF 뷰어의 페이지 해석에 의존하지 않습니다.
+
+직접 특정 페이지를 공유할 때는 `#page=25`처럼 주소 맨 뒤에 붙입니다.
