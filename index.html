@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow"><title>오픈다모아 | 통합 서비스 화면설계서 OD-UX-001</title>
+<style>
+:root{--navy:#142443;--red:#ed2850;--ink:#23344d;--muted:#67778d;--line:#e2e9f3;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink)}a{color:inherit;text-decoration:none}button{cursor:pointer}
+.top{height:7px;background:var(--red)}header{background:var(--navy);color:white;padding:31px max(24px,calc((100vw - 1350px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.kicker{color:#ff7d98;font-size:12px;font-weight:800;letter-spacing:.12em}.brand{font-size:27px;font-weight:900;margin:7px 0 4px;letter-spacing:-.04em}.sub{color:#c1cede;font-size:13px}.headmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pill{padding:7px 12px;border:1px solid #485b78;color:#cbd6e6;border-radius:8px;font-size:12px}
+.shell{max-width:1350px;margin:auto;padding:28px 24px 70px}.intro{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;flex-wrap:wrap;margin-bottom:23px}.intro h1{margin:0 0 8px;font-size:24px;letter-spacing:-.035em}.intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}.downloads{display:flex;gap:9px;flex-wrap:wrap}.link{padding:10px 16px;border-radius:10px;border:1px solid #cfd9e9;background:white;font-size:13px;font-weight:700}.link.primary{background:var(--red);border-color:var(--red);color:white}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}.side,.main{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.side{padding:18px;height:fit-content;position:sticky;top:16px}.side h2{margin:0 0 12px;font-size:14px}.chapter{display:block;width:100%;padding:12px 11px;border:0;border-bottom:1px solid #eff2f7;background:white;text-align:left;font-size:13px;color:#32415d}.chapter b{font-size:10px;color:var(--red);display:block;margin-bottom:4px}.chapter:hover,.chapter.on{background:#f4f7fc}.viewer-head{padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.viewer-head strong{font-size:14px}.viewer-head small{color:var(--muted)}.pdf{width:100%;height:min(78vw,770px);min-height:470px;border:0;background:#edf0f5}.previews{margin-top:21px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.thumb{display:block;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}.thumb img{width:100%;display:block}.thumb span{display:block;padding:8px 12px;font-size:12px;font-weight:700;color:#52627b}.foot{color:#77859b;margin-top:25px;font-size:12px;line-height:1.8}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.side{position:static}.side>div{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.chapter{border-bottom:0;border-radius:8px}.pdf{height:72vh}.previews{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){header{padding:24px 18px}.shell{padding:20px 12px}.brand{font-size:24px}.previews{gap:9px}.pdf{min-height:390px}.side>div{grid-template-columns:1fr}.viewer-head{padding:13px}}
+</style></head><body><div class="top"></div><header><div><div class="kicker">OPEN DAMOA · SCREEN SPECIFICATION</div><div class="brand">오픈다모아 통합 서비스 화면설계서</div><div class="sub">정보구조 · PC/모바일 와이어프레임 · 화면별 기능 정의 · QA 기준</div></div><div class="headmeta"><div class="pill">DOC OD-UX-001</div><div class="pill">VERSION 1.1</div><div class="pill">STATUS REVIEW</div></div></header>
+<main class="shell"><div class="intro"><div><h1>서비스 화면설계 및 인터랙션 정의</h1><p>공개 홈페이지부터 파트너·관리자 운영 영역까지 총 48페이지로 정리한 서비스 설계 문서입니다.<br>각 메뉴를 선택하면 PDF의 해당 장부터 열람할 수 있습니다.</p></div><div class="downloads"><a class="link primary" href="OD-UX-001-v1.1.pdf" target="_blank">PDF 원본 열기</a><a class="link" href="OD-UX-001-v1.1.pptx" download>PPTX 다운로드</a></div></div>
+<div class="layout"><nav class="side" aria-label="문서 목차"><h2>목차 / CHAPTERS</h2><div>
+<button class="chapter on" data-p="1"><b>01 / DOCUMENT</b>표지 및 작성 범위</button>
+<button class="chapter" data-p="3"><b>02 / INFORMATION ARCHITECTURE</b>화면 목록 및 서비스 구조</button>
+<button class="chapter" data-p="6"><b>03 / MAIN OVERVIEW</b>PC·모바일 메인 개요</button>
+<button class="chapter" data-p="16"><b>04 / MAIN DETAIL</b>메뉴·검색·업체 카드</button>
+<button class="chapter" data-p="19"><b>05 / VENDOR</b>업체 검색·상세·포트폴리오</button>
+<button class="chapter" data-p="25"><b>06 / FRANCHISE</b>브랜드 목록·창업비용 비교</button>
+<button class="chapter" data-p="30"><b>07 / CONVERSION</b>POS 상담·OURPLACE</button>
+<button class="chapter" data-p="33"><b>08 / ACCOUNT & OPERATION</b>회원·파트너·관리자</button>
+<button class="chapter" data-p="38"><b>09 / UX & QUALITY</b>반응형·예외 처리·SEO·QA</button>
+</div></nav><section class="main"><div class="viewer-head"><strong id="status">전체 문서 · 표지</strong><small>48 PAGES / 16:9</small></div><iframe id="pdf" class="pdf" title="오픈다모아 화면설계서" src="OD-UX-001-v1.1.pdf#page=1&view=FitH"></iframe><noscript><a href="OD-UX-001-v1.1.pdf">PDF 열기</a></noscript></section></div>
+<div class="previews">
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=1" target="_blank"><img src="p01.png" alt="화면설계서 표지"><span>01 · 문서 표지</span></a>
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=3" target="_blank"><img src="p03.png" alt="정보구조 목차"><span>03 · 문서 구성</span></a>
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=22" target="_blank"><img src="p22.png" alt="업체 상세 화면설계"><span>22 · 업체 상세</span></a>
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=26" target="_blank"><img src="p26.png" alt="프랜차이즈 브랜드 상세"><span>26 · 프랜차이즈 상세</span></a>
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=33" target="_blank"><img src="p33.png" alt="회원가입 화면설계"><span>33 · 계정 설계</span></a>
+<a class="thumb" href="OD-UX-001-v1.1.pdf#page=45" target="_blank"><img src="p45.png" alt="QA 수용기준"><span>45 · QA 기준</span></a>
+</div><p class="foot">본 문서는 설계·검토 문서이며 실제 기능 구현 또는 출시 완료 여부를 의미하지 않습니다. 일부 후속 기능은 단계별 검토 대상입니다. 공개 자료의 이용 및 재배포는 저작권자의 허가를 받아야 합니다.</p></main>
+<script>const frame=document.getElementById('pdf');const status=document.getElementById('status');document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chapter').forEach(v=>v.classList.toggle('on',v===b));const p=b.dataset.p;frame.src=`OD-UX-001-v1.1.pdf#page=${p}&view=FitH`;status.textContent=b.textContent.trim().replace(/\s+/g,' ')+` / ${p}p`;}));</script></body></html>
